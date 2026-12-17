@@ -1,0 +1,7 @@
+aws_region        = "ap-south-1"
+environment       = "dev"
+instance_type     = "t3.micro"
+db_instance_class = "db.t3.micro"
+db_name           = "alhadi_hospital"
+db_username       = "alhadi_admin"
+# Do not put db_password here. Set it as TF_VAR_db_password in your shell.

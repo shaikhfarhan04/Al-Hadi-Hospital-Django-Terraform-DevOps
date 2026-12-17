@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env
+db.sqlite3
+staticfiles/
+.venv/
+venv/
+
+# Terraform state and local plans
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/tfplan
+terraform/*.tfvars
+!terraform/terraform.tfvars.example
