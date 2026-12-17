@@ -97,26 +97,26 @@ resource "aws_db_subnet_group" "main" {
 }
 
 resource "aws_db_instance" "mysql" {
-  identifier                  = "alhadi-${var.environment}-mysql"
-  engine                      = "mysql"
-  instance_class              = var.db_instance_class
-  allocated_storage           = var.db_allocated_storage
-  max_allocated_storage       = 100
-  storage_type                = "gp3"
-  storage_encrypted           = true
-  db_name                     = var.db_name
-  username                    = var.db_username
-  password                    = var.db_password
-  port                        = 3306
-  db_subnet_group_name        = aws_db_subnet_group.main.name
-  vpc_security_group_ids      = [aws_security_group.database.id]
-  publicly_accessible         = false
-  multi_az                    = false
-  backup_retention_period     = 1
-  auto_minor_version_upgrade  = true
-  deletion_protection         = false
-  skip_final_snapshot         = true
-  apply_immediately           = true
+  identifier                      = "alhadi-${var.environment}-mysql"
+  engine                          = "mysql"
+  instance_class                  = var.db_instance_class
+  allocated_storage               = var.db_allocated_storage
+  max_allocated_storage           = 100
+  storage_type                    = "gp3"
+  storage_encrypted               = true
+  db_name                         = var.db_name
+  username                        = var.db_username
+  password                        = var.db_password
+  port                            = 3306
+  db_subnet_group_name            = aws_db_subnet_group.main.name
+  vpc_security_group_ids          = [aws_security_group.database.id]
+  publicly_accessible             = false
+  multi_az                        = false
+  backup_retention_period         = 1
+  auto_minor_version_upgrade      = true
+  deletion_protection             = false
+  skip_final_snapshot             = true
+  apply_immediately               = true
   enabled_cloudwatch_logs_exports = ["error", "general", "slowquery"]
 }
 
@@ -127,9 +127,9 @@ resource "aws_iam_role" "ec2_ssm" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Effect = "Allow"
+      Effect    = "Allow"
       Principal = { Service = "ec2.amazonaws.com" }
-      Action = "sts:AssumeRole"
+      Action    = "sts:AssumeRole"
     }]
   })
 }
